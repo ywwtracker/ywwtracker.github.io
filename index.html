@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="description" content="A private daily companion for teen girls: feelings, prayer, cycle and habits.">
+<title>The Young Woman Within</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#5E1A2E;--berry:#8E2A4F;--gold:#C9A24D;--cream:#F6EEE3;--paper:#FFFFFF;--ink:#24141B;--muted:#6E5F65;--line:#E6DAD0;--card:#FFFFFF;--surface:var(--paper);color-scheme:light}
+html{color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--surface);color:var(--ink);font-size:16px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.wrap{max-width:520px;margin:0 auto;min-height:100%;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+header.top{background:#FFFFFF;color:var(--wine);border-bottom:1px solid var(--line);padding:calc(18px + env(safe-area-inset-top,0px)) 22px 20px}
+header.top{text-align:center}
+header.top img{display:block;height:54px;width:auto;margin:0 auto}
+header.top .hi{font-size:26px;font-weight:800;letter-spacing:-.01em;margin-top:16px;line-height:1.15}
+header.top .date{color:var(--berry);font-weight:600;font-size:14px;margin-top:4px}
+main{padding:20px 18px 8px}
+h2{font-size:20px;font-weight:800;color:var(--wine);margin:26px 0 10px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14px;margin:-4px 0 12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
+.fams{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fam{border:0;border-radius:16px;padding:16px 8px;color:#fff;font-weight:700;font-size:15px;text-align:center;transition:transform .15s}
+.fam:active{transform:scale(.96)}
+.fam small{display:block;font-weight:500;font-size:11px;opacity:.9}
+.feels{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.feel{border:2px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.feel[aria-pressed="true"]{background:var(--c);color:#fff}
+.vcard{margin-top:14px;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.vcard .band{background:var(--c);color:#fff;padding:14px 18px}
+.vcard .band small{font-size:12px;font-weight:600;opacity:.9}
+.vcard .band b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.vcard .body{padding:16px 18px}
+.verse{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:18px;line-height:1.45}
+.ref{font-weight:800;font-size:13px;color:var(--c);margin-top:8px}
+.ref span{font-weight:500;color:var(--muted)}
+.pray{margin-top:12px;font-size:15px}
+.pray b{color:var(--c)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.btn{border:0;border-radius:999px;padding:11px 18px;font-weight:700;font-size:14px;background:var(--wine);color:var(--cream)}
+.btn.alt{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.gold{background:var(--gold);color:#2B1A0E}
+.habit{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.habit:last-child{border-bottom:0}
+.habit input{width:24px;height:24px;accent-color:var(--berry);flex-shrink:0}
+.habit label{flex:1;font-weight:500}
+.streak{font-size:13px;color:var(--muted);margin-top:8px}
+.cycle-sum{display:flex;gap:12px}
+.cycle-sum div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.cycle-sum b{display:block;font-size:26px;font-weight:800;color:var(--berry);line-height:1.1}
+.cycle-sum span{font-size:13px;color:var(--muted)}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin:18px 0 8px}
+.calhead b{font-size:17px}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;width:40px;height:40px;font-size:18px;font-weight:700}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal .dow{font-size:12px;font-weight:700;color:var(--muted);text-align:center;padding:4px 0}
+.day{aspect-ratio:1;border:1px solid var(--line);background:var(--card);border-radius:12px;font-weight:600;font-size:14px;position:relative}
+.day.out{visibility:hidden}
+.day.period{background:var(--berry);border-color:var(--berry);color:#fff}
+.day.predicted{border:2px dashed var(--berry)}
+.day.today{box-shadow:inset 0 0 0 2px var(--gold)}
+.day.sel{outline:3px solid var(--gold);outline-offset:1px}
+.day i{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--gold)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:10px;flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-2px;background:var(--berry)}
+.legend span.p::before{background:transparent;border:2px dashed var(--berry)}
+.legend span.n::before{background:var(--gold);border-radius:50%;width:8px;height:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:600}
+.chip[aria-pressed="true"]{background:var(--wine);border-color:var(--wine);color:var(--cream)}
+textarea,input[type=text],input[type=tel]{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.note{border-left:4px solid var(--gold);padding:8px 0 8px 14px;font-size:14px;margin-top:14px;color:var(--ink)}
+.alert{border-left:4px solid var(--berry);background:var(--card);border-radius:0 14px 14px 0;padding:12px 14px;font-size:14px;margin-top:14px}
+.list .item{padding:14px 0;border-bottom:1px solid var(--line)}
+.list .item:last-child{border-bottom:0}
+.item .meta{font-size:12px;color:var(--muted)}
+.item .acts{margin-top:6px;display:flex;gap:14px}
+.link{background:none;border:0;color:var(--berry);font-weight:700;font-size:14px;padding:0;text-decoration:underline}
+.help a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+.help a span{color:var(--berry);font-weight:800}
+.help a:last-child{border-bottom:0}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav.tabs div{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+nav.tabs button{border:0;background:none;padding:10px 0 12px;font-size:12px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs button[aria-current="page"]{color:var(--berry)}
+.view{display:none}.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--wine);color:var(--cream);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
+.welcome{position:fixed;inset:0;background:#FFFFFF;color:var(--wine);z-index:20;display:flex;flex-direction:column;justify-content:center;padding:32px 28px calc(32px + env(safe-area-inset-bottom,0px));text-align:center}
+.welcome[hidden]{display:none}
+.welcome img{width:240px;max-width:70%;margin:0 auto 26px}
+.welcome p{color:var(--ink);opacity:.85;margin:10px auto 0;max-width:340px;font-size:15px}
+.welcome input{margin-top:24px;text-align:center}
+.welcome .btn{margin-top:14px;background:var(--wine);color:#FFFFFF;width:100%;padding:14px}
+.small{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="welcome" id="welcome" hidden>
+  <img src="data:image/png;base64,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" alt="The Young Woman Within">
+  <h1 style="font-size:26px;font-weight:800">Welcome</h1>
+  <p>Check in with how you feel, find a verse and a prayer, track your cycle, and build healthy habits.</p>
+  <p>Everything you enter stays on this phone. No account, no sign-in.</p>
+  <input type="text" id="wName" placeholder="Your first name" autocomplete="given-name" aria-label="Your first name">
+  <button class="btn" id="wGo">Get started</button>
+</div>
+
+<div class="wrap">
+<header class="top">
+  <img src="data:image/png;base64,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" alt="The Young Woman Within">
+  <div class="hi" id="hi">Hi</div>
+  <div class="date" id="today"></div>
+</header>
+
+<main>
+<!-- TODAY -->
+<section class="view on" id="v-today" aria-label="Today">
+  <h2>How are you feeling?</h2>
+  <p class="sub">Every feeling is allowed. Pick a color, then a word.</p>
+  <div class="fams" id="fams"></div>
+  <div id="feels"></div>
+  <div id="card"></div>
+
+  <h2>Today’s habits</h2>
+  <div class="panel" id="habits"></div>
+  <p class="streak" id="streak"></p>
+
+  <h2>Your cycle</h2>
+  <div class="panel" id="todayCycle"></div>
+</section>
+
+<!-- CYCLE -->
+<section class="view" id="v-cycle" aria-label="Cycle">
+  <h2>My cycle</h2>
+  <div class="cycle-sum" id="cycleSum"></div>
+  <div class="calhead"><button class="iconbtn" id="prevM" aria-label="Previous month">‹</button><b id="monthLbl"></b><button class="iconbtn" id="nextM" aria-label="Next month">›</button></div>
+  <div class="cal" id="cal"></div>
+  <div class="legend"><span>Period</span><span class="p">Expected</span><span class="n">Note</span></div>
+  <div id="dayPanel"></div>
+  <div id="cycleFlags"></div>
+  <h2>What’s normal</h2>
+  <div class="panel small" style="color:var(--ink);font-size:14px">
+    <p>In your first few years, 21 to 45 days between periods is normal, and a period usually lasts 2 to 7 days. It can take a couple of years for your cycle to settle into a pattern.</p>
+    <p style="margin-top:8px">See a doctor if you’re 15 and haven’t had a period, your period lasts more than 7 days, you soak a pad or tampon every 1 to 2 hours, or cramps keep you home from school.</p>
+  </div>
+</section>
+
+<!-- PRAY -->
+<section class="view" id="v-pray" aria-label="Pray">
+  <h2>My prayer jar</h2>
+  <p class="sub">Cards you save from your check-ins.</p>
+  <div class="panel list" id="jar"></div>
+  <h2>Write a prayer</h2>
+  <textarea id="prayerText" placeholder="God, ..." aria-label="Write a prayer"></textarea>
+  <div class="row"><button class="btn" id="savePrayer">Save prayer</button></div>
+  <h2>My prayers</h2>
+  <div class="panel list" id="prayers"></div>
+  <h2>All feelings</h2>
+  <div class="panel list" id="allFeel"></div>
+</section>
+
+<!-- ME -->
+<section class="view" id="v-me" aria-label="Help and settings">
+  <h2>Get help now</h2>
+  <div class="panel help">
+    <a href="tel:988">Suicide &amp; Crisis Lifeline<span>Call 988</span></a>
+    <a href="sms:988">Text the Crisis Lifeline<span>Text 988</span></a>
+    <a href="tel:911">Emergency<span>Call 911</span></a>
+    <a href="https://takeitdown.ncmec.org" target="_blank" rel="noopener">Someone shared or is threatening to share a picture of you<span>Take It Down</span></a>
+  </div>
+  <h2>My trusted adults</h2>
+  <p class="sub">People you can call or text when you need help.</p>
+  <div class="panel list" id="adults"></div>
+  <div class="row" style="flex-direction:column;align-items:stretch">
+    <input type="text" id="aName" placeholder="Name" aria-label="Trusted adult name">
+    <input type="tel" id="aPhone" placeholder="Phone number" aria-label="Trusted adult phone number">
+    <button class="btn" id="addAdult">Add trusted adult</button>
+  </div>
+  <h2>My name</h2>
+  <div class="row" style="flex-direction:column;align-items:stretch"><input type="text" id="meName" aria-label="Your first name"><button class="btn alt" id="saveName">Save name</button></div>
+  <h2>My data</h2>
+  <div class="panel small" style="color:var(--ink);font-size:14px">
+    <p>Everything you enter is saved only on this phone, in this browser. Nobody else can see it, including your church. If you clear your browser data or switch phones, it won’t come with you.</p>
+    <p style="margin-top:8px">To add this to your home screen: on iPhone, tap Share, then Add to Home Screen. On Android, tap the menu, then Add to Home screen.</p>
+    <div class="row"><button class="btn alt" id="wipe">Delete all my data</button></div>
+  </div>
+  <p class="small" style="margin:22px 0 8px;text-align:center">The Young Woman Within · Kingdom Church Phoenix<br>Scripture from the World English Bible and Bible in Basic English (public domain)</p>
+</section>
+</main>
+</div>
+
+<nav class="tabs" aria-label="Sections"><div>
+  <button data-v="today" aria-current="page"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>Today</button>
+  <button data-v="cycle"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Cycle</button>
+  <button data-v="pray"><svg viewBox="0 0 24 24"><path d="M8 3h8M7 6h10M7 6c-2 1-2 3-2 5v8a2 2 0 002 2h10a2 2 0 002-2v-8c0-2 0-4-2-5"/><path d="M12 11v5M9.5 13.5h5"/></svg>Pray</button>
+  <button data-v="me"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 5 6.4 5c2 0 3.6 1.1 4.6 2.6C12 6.1 13.6 5 15.6 5 19 5 21.1 8.4 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg>Help</button>
+</div></nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const FEEL=[{"n": "Mad", "c": "#B8232F", "f": [{"w": "Hurt", "v": "Whenever you make a prayer, let there be forgiveness in your hearts, if you have anything against anyone; so that you may have forgiveness for your sins from your Father who is in heaven.", "r": "Mark 11:25", "t": "BBE", "p": "God, someone hurt me. Help me bring it to You and choose to forgive, even when it’s hard. Heal my heart. Amen."}, {"w": "Hateful", "v": "We love him, because he first loved us.", "r": "1 John 4:19", "t": "WEB", "p": "God, I have hard feelings toward someone. Fill me with Your love so I can treat them the way You treat me. Amen."}, {"w": "Critical", "v": "Let no corrupt speech proceed out of your mouth, but only what is good for building others up as the need may be, that it may give grace to those who hear.", "r": "Ephesians 4:29", "t": "WEB", "p": "God, guard my mouth today. Help my words build people up instead of tearing them down. Amen."}, {"w": "Frustrated", "v": "I have told you these things, that in me you may have peace. In the world you have trouble; but cheer up! I have overcome the world.", "r": "John 16:33", "t": "WEB", "p": "Jesus, things aren’t going my way. Remind me that You’ve already overcome the world, and give me Your peace. Amen."}, {"w": "Annoyed", "v": "Cease from anger, and forsake wrath. Don’t fret; it leads only to evildoing.", "r": "Psalm 37:8", "t": "WEB", "p": "God, help me let go of what’s bugging me. Slow me down before I say or do something I’ll regret. Amen."}, {"w": "Jealous", "v": "Love is patient and is kind. Love doesn’t envy.", "r": "1 Corinthians 13:4", "t": "WEB", "p": "God, I want what someone else has. Help me be thankful for what You’ve given me and happy for her. Amen."}]}, {"n": "Afraid", "c": "#6E3FA3", "f": [{"w": "Meek", "v": "Blessed are the gentle, for they shall inherit the earth.", "r": "Matthew 5:5", "t": "WEB", "p": "God, when I feel small or quiet, remind me that gentleness is strength in Your eyes. Amen."}, {"w": "Rejected", "v": "If the world hates you, you know that it has hated me before it hated you.", "r": "John 15:18", "t": "WEB", "p": "Jesus, I feel left out. You know what it’s like to be rejected. Thank You that I always belong to You. Amen."}, {"w": "Helpless", "v": "The Spirit also helps our weaknesses, for we don’t know how to pray as we ought.", "r": "Romans 8:26", "t": "WEB", "p": "Holy Spirit, I don’t even know what to pray. Pray for me and help me in my weakness. Amen."}, {"w": "Insecure", "v": "The things which you learned, received, heard, and saw in me: do these things, and the God of peace will be with you.", "r": "Philippians 4:9", "t": "WEB", "p": "God, help me think about what is true, good, and lovely, including what You say about me. Amen."}, {"w": "Confused", "v": "God is not a God of confusion, but of peace.", "r": "1 Corinthians 14:33", "t": "WEB", "p": "God, I don’t know what to do. Give me Your peace and show me the next step. Amen."}, {"w": "Anxious", "v": "In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God. And the peace of God, which surpasses all understanding, will guard your hearts and your thoughts in Christ Jesus.", "r": "Philippians 4:6–7", "t": "WEB", "p": "God, here’s what I’m worried about: ________. I’m giving it to You. Guard my heart and my mind. Amen."}]}, {"n": "Sad", "c": "#2A62A8", "f": [{"w": "Tired", "v": "Come to me, all you who labor and are heavily burdened, and I will give you rest.", "r": "Matthew 11:28", "t": "WEB", "p": "Jesus, I’m worn out. I’m coming to You for rest. Carry what I can’t. Amen."}, {"w": "Bored", "v": "And whatever you do, work heartily, as for the Lord, and not for men.", "r": "Colossians 3:23", "t": "WEB", "p": "God, help me do even ordinary things with my whole heart, like I’m doing them for You. Amen."}, {"w": "Guilty", "v": "For all have sinned, and fall short of the glory of God; being justified freely by his grace through the redemption that is in Christ Jesus.", "r": "Romans 3:23–24", "t": "WEB", "p": "God, I messed up. Thank You that Your grace covers me. Help me start fresh. Amen."}, {"w": "Ashamed", "v": "You are the light of the world. A city located on a hill can’t be hidden.", "r": "Matthew 5:14", "t": "WEB", "p": "God, I want to hide. Remind me You made me to be a light, not to stay in the dark. Amen."}, {"w": "Lonely", "v": "Don’t you be afraid, for I am with you. Don’t be dismayed, for I am your God. I will strengthen you. Yes, I will help you. Yes, I will uphold you with the right hand of my righteousness.", "r": "Isaiah 41:10", "t": "WEB", "p": "God, I feel alone. Thank You that You are with me and You will hold me up. Amen."}, {"w": "Depressed", "v": "The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.", "r": "Psalm 34:18", "t": "WEB", "p": "God, my heart feels heavy. Stay close to me, and help me tell someone I trust how I feel. Amen."}]}, {"n": "Happy", "c": "#2F7D32", "f": [{"w": "Creative", "v": "He has filled him with the Spirit of God, in wisdom, in understanding, in knowledge, and in all kinds of workmanship.", "r": "Exodus 35:31", "t": "WEB", "p": "God, thank You for making me creative. Use my ideas and my hands to make something that points to You. Amen."}, {"w": "Cheerful", "v": "A cheerful heart makes good medicine, but a crushed spirit dries up the bones.", "r": "Proverbs 17:22", "t": "WEB", "p": "God, thank You for this joy. Let my happy heart lift up someone else today. Amen."}, {"w": "Inspired", "v": "When he, the Spirit of truth, has come, he will guide you into all truth.", "r": "John 16:13", "t": "WEB", "p": "Holy Spirit, thank You for leading me. Show me what to do with this idea. Amen."}, {"w": "Energetic", "v": "But seek first God’s Kingdom, and his righteousness; and all these things will be given to you as well.", "r": "Matthew 6:33", "t": "WEB", "p": "God, I’ve got energy today. Help me put You first and spend it on what matters most. Amen."}, {"w": "Hopeful", "v": "But if we hope for that which we don’t see, we wait for it with patience.", "r": "Romans 8:25", "t": "WEB", "p": "God, I’m hopeful for what’s ahead. Help me wait with patience and trust Your timing. Amen."}, {"w": "Excited", "v": "Let everything that has breath praise the LORD! Praise the LORD!", "r": "Psalm 150:6", "t": "WEB", "p": "God, I’m so excited! Everything that has breath should praise You, and that includes me. Amen."}]}, {"n": "Calm", "c": "#0E7C76", "f": [{"w": "Loving", "v": "A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another.", "r": "John 13:34", "t": "WEB", "p": "Jesus, thank You for loving me. Help me love others the way You love me. Amen."}, {"w": "Trusting", "v": "Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight.", "r": "Proverbs 3:5–6", "t": "WEB", "p": "God, I trust You with my whole heart. Lead me on the right path. Amen."}, {"w": "Peaceful", "v": "Blessed are the peacemakers, for they shall be called children of God.", "r": "Matthew 5:9", "t": "WEB", "p": "God, thank You for this peace. Make me a peacemaker with my family and friends. Amen."}, {"w": "Thoughtful", "v": "Set your mind on the things that are above, not on the things that are on the earth.", "r": "Colossians 3:2", "t": "WEB", "p": "God, keep my mind on You and on what really matters today. Amen."}, {"w": "Satisfied", "v": "Whoever drinks of the water that I will give him will never thirst again.", "r": "John 4:14", "t": "WEB", "p": "Jesus, You are all I need. Thank You for filling me up in a way nothing else can. Amen."}, {"w": "Grateful", "v": "In everything give thanks, for this is the will of God in Christ Jesus toward you.", "r": "1 Thessalonians 5:18", "t": "WEB", "p": "God, thank You for ________. Help me give thanks in every situation. Amen."}]}, {"n": "Strong", "c": "#B4501A", "f": [{"w": "Respected", "v": "In all things be showing yourself an example of good works.", "r": "Titus 2:7", "t": "WEB", "p": "God, help me set a good example in what I say and do, so others see You in me. Amen."}, {"w": "Confident", "v": "We know that all things work together for good for those who love God, for those who are called according to his purpose.", "r": "Romans 8:28", "t": "WEB", "p": "God, I believe You are working everything out for my good. Help me walk in that today. Amen."}, {"w": "Worthy", "v": "For we are his workmanship, created in Christ Jesus for good works, which God prepared before that we would walk in them.", "r": "Ephesians 2:10", "t": "WEB", "p": "God, I am Your masterpiece. Help me do the good things You made me to do. Amen."}, {"w": "Proud", "v": "I have fought the good fight. I have finished the course. I have kept the faith.", "r": "2 Timothy 4:7", "t": "WEB", "p": "God, thank You for helping me finish strong. All the glory goes to You. Amen."}, {"w": "Valuable", "v": "For you are all children of God, through faith in Christ Jesus.", "r": "Galatians 3:26", "t": "WEB", "p": "God, thank You that I am Your daughter. Nothing can change that. Amen."}, {"w": "Important", "v": "You have been precious and honored in my sight, and I have loved you.", "r": "Isaiah 43:4", "t": "WEB", "p": "God, thank You that I am precious and honored in Your sight. Help me believe it. Amen."}]}];
+const HABITS=[["teeth","Brush my teeth"],["face","Wash my face"],["deo","Deodorant"],["water","Drink water"],["move","Move my body"],["pray","Pray or read my Bible"],["sleep","In bed on time"]];
+const KEY="yww-teens-v1";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S;
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+  S.period=S.period||{};S.notes=S.notes||{};S.habits=S.habits||{};S.jar=S.jar||[];S.prayers=S.prayers||[];S.adults=S.adults||[];S.checkins=S.checkins||{}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("Couldn’t save. Check that your browser allows storage.")}}
+function iso(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function parse(s){const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)}
+function addDays(s,n){const d=parse(s);d.setDate(d.getDate()+n);return iso(d)}
+function diff(a,b){return Math.round((parse(b)-parse(a))/864e5)}
+const TODAY=iso(new Date());
+function nice(s,opt){return parse(s).toLocaleDateString(undefined,opt||{weekday:"long",month:"long",day:"numeric"})}
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),1800)}
+
+/* ---------- cycle math ---------- */
+function runs(){const days=Object.keys(S.period).sort();const out=[];let cur=null;
+  for(const d of days){if(cur&&diff(cur.end,d)===1){cur.end=d;cur.len++}else{cur={start:d,end:d,len:1};out.push(cur)}}return out}
+function stats(){const r=runs();const cyc=[];for(let i=1;i<r.length;i++)cyc.push(diff(r[i-1].start,r[i].start));
+  const recent=cyc.slice(-6);const avgC=recent.length?Math.round(recent.reduce((a,b)=>a+b,0)/recent.length):null;
+  const lens=r.slice(-6).map(x=>x.len);const avgL=lens.length?Math.round(lens.reduce((a,b)=>a+b,0)/lens.length):null;
+  const last=r[r.length-1]||null;const cl=avgC||28;
+  let next=null;if(last){next=addDays(last.start,cl);while(diff(next,TODAY)>cl)next=addDays(next,cl)}
+  return{r,cyc,avgC,avgL,last,next,cl}}
+function predictedSet(st){const set=new Set();if(!st.next)return set;const pl=st.avgL||5;
+  let s=st.next;for(let k=0;k<3;k++){for(let i=0;i<pl;i++)set.add(addDays(s,i));s=addDays(s,st.cl)}return set}
+
+/* ---------- today ---------- */
+let curFam=null,curFeel=null;
+function renderHeader(){$("#hi").textContent=S.name?"Hi, "+S.name:"Hi";$("#today").textContent=nice(TODAY)}
+function renderFams(){$("#fams").innerHTML=FEEL.map((f,i)=>`<button class="fam" style="background:${f.c}" data-f="${i}" aria-pressed="${curFam===i}"><small>I feel</small>${f.n.toLowerCase()}</button>`).join("");
+  document.querySelectorAll(".fam").forEach(b=>b.onclick=()=>{curFam=+b.dataset.f;curFeel=null;renderFeels();$("#card").innerHTML=""})}
+function renderFeels(){if(curFam===null){$("#feels").innerHTML="";return}const f=FEEL[curFam];
+  $("#feels").innerHTML=`<div class="feels">${f.f.map((x,j)=>`<button class="feel" style="--c:${f.c}" data-j="${j}" aria-pressed="${curFeel===j}">${esc(x.w)}</button>`).join("")}</div>`;
+  document.querySelectorAll(".feel").forEach(b=>b.onclick=()=>{curFeel=+b.dataset.j;renderFeels();showCard(curFam,curFeel,true)})}
+function cardHTML(fi,j){const f=FEEL[fi],x=f.f[j];return `<div class="vcard" style="--c:${f.c}"><div class="band"><small>When I feel ${f.n.toLowerCase()}</small><b>${esc(x.w)}</b></div>
+  <div class="body"><p class="verse">“${esc(x.v)}”</p><p class="ref">${esc(x.r)} <span>${x.t}</span></p><p class="pray"><b>Pray:</b> ${esc(x.p)}</p></div></div>`}
+function showCard(fi,j,log){const id=fi+"-"+j;if(log){S.checkins[TODAY]=id;save()}
+  const inJar=S.jar.includes(id);
+  $("#card").innerHTML=cardHTML(fi,j)+`<div class="row"><button class="btn" id="jarBtn">${inJar?"Saved to my jar":"Save to my jar"}</button><button class="btn alt" id="writeBtn">Write my own prayer</button></div>`;
+  $("#jarBtn").onclick=()=>{if(!S.jar.includes(id)){S.jar.unshift(id);save();toast("Saved to my jar");renderJar()}$("#jarBtn").textContent="Saved to my jar"};
+  $("#writeBtn").onclick=()=>{go("pray");$("#prayerText").value=`Today I feel ${FEEL[fi].f[j].w.toLowerCase()}. God, `;$("#prayerText").focus()}}
+function renderHabits(){const done=S.habits[TODAY]||[];
+  $("#habits").innerHTML=HABITS.map(([k,t])=>`<div class="habit"><input type="checkbox" id="h-${k}" ${done.includes(k)?"checked":""}><label for="h-${k}">${t}</label></div>`).join("");
+  HABITS.forEach(([k])=>{$("#h-"+k).onchange=e=>{const arr=new Set(S.habits[TODAY]||[]);e.target.checked?arr.add(k):arr.delete(k);S.habits[TODAY]=[...arr];save();renderStreak();if(arr.size===HABITS.length)toast("All habits done today")}});renderStreak()}
+function renderStreak(){let n=0,d=TODAY;if(!(S.habits[d]||[]).length)d=addDays(d,-1);while((S.habits[d]||[]).length){n++;d=addDays(d,-1)}
+  const c=(S.habits[TODAY]||[]).length;$("#streak").textContent=`${c} of ${HABITS.length} done today`+(n>1?` · ${n} days in a row`:"")}
+function renderTodayCycle(){const st=stats();const on=!!S.period[TODAY];let h="";
+  if(on){let s=TODAY;while(S.period[addDays(s,-1)])s=addDays(s,-1);h=S.ended===TODAY?`<p style="font-weight:700">Day ${diff(s,TODAY)+1} of your period, marked as the last day.</p>`:`<p style="font-weight:700">Day ${diff(s,TODAY)+1} of your period</p><div class="row"><button class="btn alt" id="pEnd">Today is my last day</button></div>`}
+  else if(S.period[addDays(TODAY,-1)]&&S.ended!==TODAY){let s=addDays(TODAY,-1);while(S.period[addDays(s,-1)])s=addDays(s,-1);h=`<p style="font-weight:700">Still on your period? Today would be day ${diff(s,TODAY)+1}.</p><div class="row"><button class="btn" id="pStill">Yes, log today</button><button class="btn alt" id="pDone">No, it ended</button></div>`}
+  else{if(st.next){const n=diff(TODAY,st.next);h=`<p style="font-weight:700">${n>0?`Your next period may start in about ${n} day${n===1?"":"s"}`:n===0?"Your period may start today":"Your period may start any day now"}</p><p class="small">Around ${nice(st.next,{month:"long",day:"numeric"})}. This is a guess based on what you’ve logged.</p>`}
+    else h=`<p style="font-weight:700">Log your period to see when your next one may start.</p>`;
+    h+=`<div class="row"><button class="btn" id="pStart">My period started today</button></div>`}
+  $("#todayCycle").innerHTML=h;
+  if($("#pStart"))$("#pStart").onclick=()=>{delete S.ended;S.period[TODAY]={flow:"medium"};save();toast("Period logged");renderAll()};
+  if($("#pEnd"))$("#pEnd").onclick=()=>{S.ended=TODAY;save();toast("Period ended");renderAll()};
+  if($("#pStill"))$("#pStill").onclick=()=>{S.period[TODAY]={flow:S.period[addDays(TODAY,-1)].flow||"medium"};save();toast("Logged");renderAll()};
+  if($("#pDone"))$("#pDone").onclick=()=>{S.ended=TODAY;save();toast("Period ended");renderAll()}}
+
+
+/* ---------- cycle view ---------- */
+let viewM=new Date();viewM.setDate(1);let selDay=TODAY;
+function renderCycle(){const st=stats();
+  $("#cycleSum").innerHTML=`<div><b>${st.avgC?st.avgC+" days":"—"}</b><span>average cycle</span></div><div><b>${st.avgL?st.avgL+(st.avgL===1?" day":" days"):"—"}</b><span>average period</span></div><div><b>${st.next?nice(st.next,{month:"short",day:"numeric"}):"—"}</b><span>next period</span></div>`;
+  $("#monthLbl").textContent=viewM.toLocaleDateString(undefined,{month:"long",year:"numeric"});
+  const pred=predictedSet(st);const first=new Date(viewM);const startDow=first.getDay();const dim=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
+  let h=["S","M","T","W","T","F","S"].map(d=>`<div class="dow" aria-hidden="true">${d}</div>`).join("");
+  for(let i=0;i<startDow;i++)h+=`<div class="day out"></div>`;
+  for(let d=1;d<=dim;d++){const s=iso(new Date(first.getFullYear(),first.getMonth(),d));
+    const cls=["day",S.period[s]?"period":(pred.has(s)&&s>TODAY?"predicted":""),s===TODAY?"today":"",s===selDay?"sel":""].join(" ");
+    const n=S.notes[s]&&(S.notes[s].sym||[]).length+(S.notes[s].text?1:0);
+    h+=`<button class="${cls}" data-d="${s}" aria-label="${nice(s)}${S.period[s]?", period":""}">${d}${n?"<i></i>":""}</button>`}
+  $("#cal").innerHTML=h;document.querySelectorAll(".day[data-d]").forEach(b=>b.onclick=()=>{selDay=b.dataset.d;renderCycle()});
+  renderDay();renderFlags(st)}
+const SYM=["Cramps","Headache","Bloating","Tired","Breakouts","Moody","Sore breasts","Happy","Calm"];
+function renderDay(){const s=selDay;const p=S.period[s];const n=S.notes[s]||{sym:[],text:""};const future=s>TODAY;
+  let h=`<h2>${nice(s)}</h2>`;
+  if(future){$("#dayPanel").innerHTML=h+`<p class="small">You can log this day when it comes.</p>`;return}
+  h+=`<div class="panel"><p style="font-weight:700">Period</p><div class="chips">${["none","light","medium","heavy"].map(f=>`<button class="chip" data-flow="${f}" aria-pressed="${(p?p.flow:"none")===f}">${f==="none"?"No period":f[0].toUpperCase()+f.slice(1)}</button>`).join("")}</div>
+  <p style="font-weight:700;margin-top:14px">How I felt</p><div class="chips">${SYM.map(x=>`<button class="chip" data-sym="${x}" aria-pressed="${(n.sym||[]).includes(x)}">${x}</button>`).join("")}</div>
+  <p style="font-weight:700;margin-top:14px">Note</p><textarea id="dayNote" placeholder="Anything you want to remember">${esc(n.text||"")}</textarea>
+  <div class="row"><button class="btn" id="saveDay">Save note</button></div></div>`;
+  $("#dayPanel").innerHTML=h;
+  document.querySelectorAll("[data-flow]").forEach(b=>b.onclick=()=>{const f=b.dataset.flow;if(f==="none")delete S.period[s];else S.period[s]={flow:f};save();renderAll()});
+  document.querySelectorAll("[data-sym]").forEach(b=>b.onclick=()=>{const cur=S.notes[s]||{sym:[],text:""};const set=new Set(cur.sym||[]);set.has(b.dataset.sym)?set.delete(b.dataset.sym):set.add(b.dataset.sym);cur.sym=[...set];S.notes[s]=cur;save();renderCycle()});
+  $("#saveDay").onclick=()=>{const cur=S.notes[s]||{sym:[],text:""};cur.text=$("#dayNote").value.trim();S.notes[s]=cur;save();toast("Note saved");renderCycle()}}
+function renderFlags(st){const f=[];const last=st.r[st.r.length-1];
+  if(last&&last.len>7)f.push("Your last period lasted more than 7 days.");
+  const lc=st.cyc[st.cyc.length-1];if(lc&&lc<21)f.push("Your last two periods started less than 21 days apart.");if(lc&&lc>45)f.push("Your last two periods were more than 45 days apart.");
+  $("#cycleFlags").innerHTML=f.length?`<div class="alert"><b>Worth telling a parent or doctor:</b> ${f.join(" ")} It may be nothing, but it’s good to ask.</div>`:""}
+
+/* ---------- pray ---------- */
+function renderJar(){if(!S.jar.length){$("#jar").innerHTML=`<p class="small">Check in on the Today tab and tap Save to my jar to keep a card here.</p>`;return}
+  $("#jar").innerHTML=S.jar.map(id=>{const[a,b]=id.split("-").map(Number);const f=FEEL[a],x=f.f[b];return `<div class="item"><button class="link" style="color:${f.c};font-size:16px;text-decoration:none" data-open="${id}">${esc(x.w)}</button><div class="meta">${esc(x.r)}</div><div class="acts"><button class="link" data-open="${id}">Open</button><button class="link" data-rm="${id}">Remove</button></div></div>`}).join("");
+  document.querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.open.split("-").map(Number);curFam=a;curFeel=c;go("today");renderFams();renderFeels();showCard(a,c,false);$("#card").scrollIntoView({behavior:"smooth"})});
+  document.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{S.jar=S.jar.filter(x=>x!==b.dataset.rm);save();renderJar()})}
+function renderPrayers(){if(!S.prayers.length){$("#prayers").innerHTML=`<p class="small">Your saved prayers will show here.</p>`;return}
+  $("#prayers").innerHTML=S.prayers.map((p,i)=>`<div class="item"><div class="meta">${nice(p.d,{month:"long",day:"numeric",year:"numeric"})}</div><p style="white-space:pre-wrap">${esc(p.t)}</p><div class="acts"><button class="link" data-pd="${i}">Delete</button></div></div>`).join("");
+  document.querySelectorAll("[data-pd]").forEach(b=>b.onclick=()=>{if(confirm("Delete this prayer?")){S.prayers.splice(+b.dataset.pd,1);save();renderPrayers()}})}
+function renderAll_feel(){$("#allFeel").innerHTML=FEEL.map((f,i)=>`<div class="item"><b style="color:${f.c}">When I feel ${f.n.toLowerCase()}</b><div class="chips">${f.f.map((x,j)=>`<button class="chip" data-all="${i}-${j}">${esc(x.w)}</button>`).join("")}</div></div>`).join("");
+  document.querySelectorAll("[data-all]").forEach(b=>b.onclick=()=>{const[a,c]=b.dataset.all.split("-").map(Number);curFam=a;curFeel=c;go("today");renderFams();renderFeels();showCard(a,c,true);$("#card").scrollIntoView({behavior:"smooth"})})}
+
+/* ---------- me ---------- */
+function renderAdults(){if(!S.adults.length){$("#adults").innerHTML=`<p class="small">Add up to three people you trust.</p>`;return}
+  $("#adults").innerHTML=S.adults.map((a,i)=>`<div class="item"><b>${esc(a.n)}</b><div class="meta">${esc(a.p)}</div><div class="acts"><a class="link" href="tel:${esc(a.p.replace(/[^0-9+]/g,""))}">Call</a><a class="link" href="sms:${esc(a.p.replace(/[^0-9+]/g,""))}">Text</a><button class="link" data-ad="${i}">Remove</button></div></div>`).join("");
+  document.querySelectorAll("[data-ad]").forEach(b=>b.onclick=()=>{S.adults.splice(+b.dataset.ad,1);save();renderAdults()})}
+
+function go(v){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));document.querySelectorAll("nav.tabs button").forEach(b=>b.toggleAttribute("aria-current",b.dataset.v===v)||0);
+  document.querySelectorAll("nav.tabs button").forEach(b=>{if(b.dataset.v===v)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});window.scrollTo(0,0)}
+function renderAll(){renderHeader();renderFams();renderFeels();renderHabits();renderTodayCycle();renderCycle();renderJar();renderPrayers();renderAdults();$("#meName").value=S.name||""}
+
+load();
+document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>go(b.dataset.v));
+$("#prevM").onclick=()=>{viewM.setMonth(viewM.getMonth()-1);renderCycle()};
+$("#nextM").onclick=()=>{viewM.setMonth(viewM.getMonth()+1);renderCycle()};
+$("#savePrayer").onclick=()=>{const t=$("#prayerText").value.trim();if(!t){toast("Write something first");return}S.prayers.unshift({d:TODAY,t});save();$("#prayerText").value="";toast("Prayer saved");renderPrayers()};
+$("#addAdult").onclick=()=>{const n=$("#aName").value.trim(),p=$("#aPhone").value.trim();if(!n||!p){toast("Add a name and phone number");return}if(S.adults.length>=3){toast("You can save up to three");return}S.adults.push({n,p});save();$("#aName").value="";$("#aPhone").value="";renderAdults();toast("Trusted adult added")};
+$("#saveName").onclick=()=>{S.name=$("#meName").value.trim();save();renderHeader();toast("Name saved")};
+$("#wipe").onclick=()=>{if(confirm("Delete everything saved in this app on this phone? This can’t be undone.")){localStorage.removeItem(KEY);load();renderAll();$("#welcome").hidden=false;toast("All data deleted")}};
+$("#wGo").onclick=()=>{S.name=$("#wName").value.trim();S.started=TODAY;save();$("#welcome").hidden=true;renderAll()};
+$("#wName").addEventListener("keydown",e=>{if(e.key==="Enter")$("#wGo").click()});
+if(!S.started)$("#welcome").hidden=false;
+renderAll();renderAll_feel();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body>
+</html>
